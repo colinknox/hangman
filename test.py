@@ -12,31 +12,28 @@ def get_valid_word(words):
 
 def hangman():
     word = get_valid_word(nouns)
-    print(f"WORD: {word}")
     letters_in_word = set(word)
-    print(f"LETTERS IN WORD BEFORE: {letters_in_word}")
     alphabet = set(string.ascii_uppercase)
     used_letters = set()
-    print(f"USED LETTERS BEFORE: {used_letters}")
-    guesses = 10
 
     while len(letters_in_word) > 0:
+        print("You've chosen the letters: " + ", ".join(used_letters))
+        word_list = [letter if letter in used_letters else "-" for letter in word]  # Get a better understanding about how this syntax works.
+
+        print("The word currently is " + " ".join(word_list))
+
         user_input = input("Type a character: ").upper()
-        print(f"USER INPUT: {user_input}")
 
         if user_input not in alphabet:
             print("Invalid character! Please input a letter from the alphabet.")
-        if user_input in used_letters:
+        elif user_input in used_letters:
             print("You already guessed that letter. Please choose another.")
-        if user_input in alphabet:
+        elif user_input in alphabet:
             used_letters.add(user_input)
             if user_input in letters_in_word:
                 letters_in_word.remove(user_input)
-        if guesses == 0:
-            print(f"You lose! The word was {word}") 
-
-        print(f"LETTERS IN WORD AFTER: {letters_in_word}")
-        print(f"USED LETTERS AFTER: {used_letters}")
+        else:
+            print(f"Congrats! You win!") 
 
 
 
